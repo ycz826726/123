@@ -18,6 +18,7 @@ export default function Navigation() {
 
   const links = [
     { href: '/', label: '首页' },
+    { href: '/blog', label: '知识复盘' },
     { href: '/wrong-book', label: '错题本' },
     { href: '/practice', label: '同类练习' },
     { href: '/profile', label: '历史记录' },
