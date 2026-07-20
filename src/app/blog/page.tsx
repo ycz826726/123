@@ -1,7 +1,7 @@
+'use client';
+
 import Link from 'next/link';
-import { db } from '@/lib/drizzle-client';
-import { blogPosts } from '@/storage/database/shared/schema';
-import { desc } from 'drizzle-orm';
+import { useState, useEffect } from 'react';
 import { GenerateButton } from './generate-button';
 
 interface BlogPost {
@@ -12,13 +12,11 @@ interface BlogPost {
   createdAt: string;
 }
 
-async function getBlogPosts(): Promise<BlogPost[]> {
+async function fetchBlogPosts(): Promise<BlogPost[]> {
   try {
-    const posts = await db
-      .select()
-      .from(blogPosts)
-      .orderBy(desc(blogPosts.createdAt));
-    return posts;
+    const response = await fetch('/api/blog');
+    const data = await response.json();
+    return data.posts || [];
   } catch (error) {
     console.error('获取文章列表失败:', error);
     return [];
@@ -40,9 +38,21 @@ function calculateReadTime(content: string): string {
   return `${minutes} 分钟阅读`;
 }
 
-export default async function BlogPage() {
-  const posts = await getBlogPosts();
-  
+export default function BlogPage() {
+  const [posts, setPosts] = useState<BlogPost[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    refreshPosts();
+  }, []);
+
+  const refreshPosts = async () => {
+    setLoading(true);
+    const newPosts = await fetchBlogPosts();
+    setPosts(newPosts);
+    setLoading(false);
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#F0F5FA] via-[#E8F0FE] to-[#F0F5FA]">
       <div className="max-w-4xl mx-auto">
@@ -76,7 +86,7 @@ export default async function BlogPage() {
                 <p className="text-white/70 text-sm mb-4">
                   💡 不知道写什么？让 AI 帮你生成一篇关于 CMC 的文章
                 </p>
-                <GenerateButton />
+                <GenerateButton onGenerated={refreshPosts} />
               </div>
             </div>
           </div>
@@ -97,7 +107,12 @@ export default async function BlogPage() {
             </div>
 
             <div className="divide-y divide-gray-100">
-              {posts.length === 0 ? (
+              {loading ? (
+                <div className="p-12 text-center">
+                  <div className="w-8 h-8 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin mx-auto mb-4" />
+                  <p className="text-gray-500">加载中...</p>
+                </div>
+              ) : posts.length === 0 ? (
                 <div className="p-12 text-center">
                   <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
                     <svg className="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
