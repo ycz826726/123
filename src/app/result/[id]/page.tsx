@@ -208,18 +208,10 @@ export default function ResultPage() {
       
       <main className="mx-auto max-w-5xl px-6 py-10">
         {/* Score summary */}
-        <div className="mb-10 rounded-3xl border border-black/[0.04] bg-white p-8 shadow-[0_2px_8px_rgba(0,0,0,0.04)]">
+        <div className="mb-10 rounded-3xl border border-black/[0.04] bg-gradient-to-br from-red-50/30 via-orange-50/30 via-yellow-50/30 via-green-50/30 via-cyan-50/30 via-blue-50/30 to-purple-50/30 p-8 shadow-[0_2px_8px_rgba(0,0,0,0.04)]">
           <div className="flex flex-col items-center gap-8 sm:flex-row">
             <div className="text-center">
-              <div
-                className={`text-6xl font-bold tracking-tight ${
-                  percentage >= 80
-                    ? 'text-[#34C759]'
-                    : percentage >= 60
-                      ? 'text-[#2563EB]'
-                      : 'text-[#FF9500]'
-                }`}
-              >
+              <div className="text-6xl font-bold tracking-tight bg-gradient-to-r from-red-500 via-orange-500 via-yellow-500 via-green-500 via-cyan-500 via-blue-500 to-purple-600 bg-clip-text text-transparent">
                 {result.score}
               </div>
               <div className="mt-1 text-sm text-[#86868B]">

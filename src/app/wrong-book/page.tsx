@@ -627,7 +627,7 @@ export default function WrongBookPage() {
         {/* CMC 祝福语 */}
         {wrongQuestions.length > 0 && (
           <div className="mt-12 text-center">
-            <div className="bg-gradient-to-br from-blue-50/50 via-purple-50/30 to-pink-50/50 rounded-2xl p-8 border border-blue-100/50 max-w-2xl mx-auto">
+            <div className="bg-gradient-to-br from-red-50 via-orange-50 via-yellow-50 via-green-50 via-cyan-50 via-blue-50 to-purple-50 rounded-2xl p-8 border border-purple-100/50 max-w-2xl mx-auto">
               <p className="text-base text-gray-600 leading-relaxed mb-4">
                 每一道错题都是进步的阶梯，坚持下去，赛场之上你就是最亮的那颗星。
               </p>

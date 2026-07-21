@@ -142,7 +142,7 @@ export default function HomePage() {
       <Navigation />
 
       {/* ===== Hero Section ===== */}
-      <section className="relative overflow-hidden pt-12">
+      <section className="relative overflow-hidden pt-12 bg-gradient-to-br from-red-50 via-orange-50 via-yellow-50 via-green-50 via-cyan-50 via-blue-50 to-purple-50">
         <div className="mx-auto max-w-7xl px-6 pt-16 pb-12 text-center md:pt-20 md:pb-16">
           {/* Logo */}
           <div className="mb-6 flex justify-center">
@@ -490,7 +490,7 @@ export default function HomePage() {
             <Sparkles className="w-4 h-4" />
             竞赛祝福
           </div>
-          <div className="bg-gradient-to-br from-blue-50/50 via-purple-50/30 to-pink-50/50 rounded-2xl p-8 md:p-12 border border-blue-100/50">
+          <div className="bg-gradient-to-br from-red-50 via-orange-50 via-yellow-50 via-green-50 via-cyan-50 via-blue-50 to-purple-50 rounded-2xl p-8 md:p-12 border border-purple-100/50">
             <p className="text-lg md:text-xl text-gray-700 leading-relaxed mb-6">
               愿你执笔如剑，落笔生花。<br />
               极限收敛于梦想，积分积出无限可能。<br />
