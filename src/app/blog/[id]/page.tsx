@@ -1,34 +1,31 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getSupabaseClient } from '@/lib/supabase-client';
+import { db } from '@/lib/drizzle-client';
+import { blogPosts } from '@/storage/database/shared/schema';
+import { eq } from 'drizzle-orm';
 
-// 博客文章类型
 interface BlogPost {
   id: number;
   title: string;
   summary: string;
   content: string;
-  created_at: string;
+  createdAt: string;
 }
 
-// 服务端获取单篇文章
 async function getBlogPost(id: number): Promise<BlogPost | null> {
-  const supabase = getSupabaseClient();
-  const { data, error } = await supabase
-    .from('blog_posts')
-    .select('*')
-    .eq('id', id)
-    .single();
+  const foundPosts = await db
+    .select()
+    .from(blogPosts)
+    .where(eq(blogPosts.id, id))
+    .limit(1);
   
-  if (error) {
-    console.error('获取文章失败:', error);
+  if (foundPosts.length === 0) {
     return null;
   }
   
-  return data;
+  return foundPosts[0];
 }
 
-// 格式化日期
 function formatDate(dateString: string): string {
   const date = new Date(dateString);
   return date.toLocaleDateString('zh-CN', {
@@ -38,7 +35,6 @@ function formatDate(dateString: string): string {
   });
 }
 
-// 计算阅读时间
 function calculateReadTime(content: string): string {
   const words = content.length;
   const minutes = Math.ceil(words / 500);
@@ -66,7 +62,6 @@ export default async function BlogDetailPage({ params }: PageProps) {
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#F0F5FA] via-[#E8F0FE] to-[#F0F5FA] py-12 px-4">
       <div className="max-w-3xl mx-auto">
-        {/* Article Header */}
         <header className="mb-8">
           <Link 
             href="/blog" 
@@ -82,13 +77,12 @@ export default async function BlogDetailPage({ params }: PageProps) {
           <div className="flex items-center gap-4 text-sm text-gray-500">
             <span>CMC 学习助手</span>
             <span>·</span>
-            <span>{formatDate(post.created_at)}</span>
+            <span>{formatDate(post.createdAt)}</span>
             <span>·</span>
             <span>{calculateReadTime(post.content)}</span>
           </div>
         </header>
 
-        {/* Article Content */}
         <article className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
           <div className="prose prose-gray max-w-none">
             {post.content.split('\n\n').map((paragraph, index) => (
@@ -99,7 +93,6 @@ export default async function BlogDetailPage({ params }: PageProps) {
           </div>
         </article>
 
-        {/* Back Link */}
         <div className="mt-8 text-center">
           <Link href="/blog" className="text-blue-600 hover:underline">
             返回博客列表
