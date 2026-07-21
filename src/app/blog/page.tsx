@@ -32,9 +32,9 @@ function formatDate(dateString: string): string {
   });
 }
 
-function calculateReadTime(content: string): string {
-  const words = content.length;
-  const minutes = Math.ceil(words / 500);
+function calculateReadTime(content: string | undefined): string {
+  const words = content ? content.length : 0;
+  const minutes = Math.max(1, Math.ceil(words / 500));
   return `${minutes} 分钟阅读`;
 }
 
@@ -75,7 +75,7 @@ export default function BlogPage() {
                 CMC 知识复盘
               </div>
               
-              <h1 className="text-4xl md:text-5xl font-bold text-purple-300 mb-4 tracking-tight">
+              <h1 className="text-4xl md:text-5xl font-bold text-blue-900 mb-4 tracking-tight">
                 全国高等数学竞赛
               </h1>
               <p className="text-lg text-white/80 mb-8 max-w-2xl mx-auto">
