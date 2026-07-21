@@ -37,7 +37,7 @@ export async function GET() {
       if (!existing || record.finalScore > existing.score) {
         userBestScores.set(record.userId, {
           score: record.finalScore,
-          playedAt: record.playedAt,
+          playedAt: record.playedAt || '',
           scenario: record.scenario,
         });
       }

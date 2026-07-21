@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { TTSClient, Config, HeaderUtils } from 'coze-coding-dev-sdk';
+import { getTTSProvider } from "@/lib/ai/provider-factory";
 
 export async function POST(request: NextRequest) {
   try {
@@ -12,7 +12,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Limit text length to prevent abuse
     if (text.length > 2000) {
       return NextResponse.json(
         { error: 'Text too long (max 2000 characters)' },
@@ -20,27 +19,27 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const customHeaders = HeaderUtils.extractForwardHeaders(request.headers);
-    const config = new Config();
-    const client = new TTSClient(config, customHeaders);
+    const provider = getTTSProvider('coze');
+    
+    if (provider.generateTTS) {
+      const result = await provider.generateTTS(text);
+      
+      if (result.success && result.audioUri) {
+        return NextResponse.json({
+          audioUri: result.audioUri,
+          audioSize: result.audioSize,
+        });
+      }
+    }
 
-    const response = await client.synthesize({
-      uid: 'cmc-wrong-book',
-      text,
-      speaker: 'zh_female_xiaohe_uranus_bigtts',
-      audioFormat: 'mp3',
-      sampleRate: 24000,
-    });
-
+    console.warn('TTS Provider not available or failed, using fallback');
     return NextResponse.json({
-      audioUri: response.audioUri,
-      audioSize: response.audioSize,
-    });
+      error: 'TTS service temporarily unavailable',
+    }, { status: 503 });
   } catch (error) {
     console.error('TTS API error:', error);
-    return NextResponse.json(
-      { error: 'Failed to generate speech' },
-      { status: 500 }
-    );
+    return NextResponse.json({
+      error: 'Failed to generate speech',
+    }, { status: 500 });
   }
 }
