@@ -127,7 +127,17 @@ ${questionList}
       return NextResponse.json({ review: fullContent });
     } catch (sdkError) {
       console.warn('coze SDK 调用失败，使用降级方案:', sdkError);
-      return NextResponse.json({ review: generateMockReview(questions) });
+      const mockReview = generateMockReview(questions);
+      const encoder = new TextEncoder();
+      const stream = new ReadableStream({
+        start(controller) {
+          controller.enqueue(encoder.encode(JSON.stringify({ review: mockReview })));
+          controller.close();
+        },
+      });
+      return new NextResponse(stream, {
+        headers: { 'Content-Type': 'application/json' },
+      });
     }
   } catch (error) {
     console.error('生成复盘失败:', error);

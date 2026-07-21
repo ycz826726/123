@@ -101,7 +101,12 @@ export default function ResultPage() {
               const chunk = decoder.decode(value);
               content += chunk;
             }
-            setReviewContent(content);
+            try {
+              const data = JSON.parse(content);
+              setReviewContent(data.review || content);
+            } catch {
+              setReviewContent(content);
+            }
           }
         }
       } catch (error) {
